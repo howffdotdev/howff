@@ -1,0 +1,26 @@
+{
+  "slug": "motion-graphics-editor",
+  "name": "Motion Graphics Editor",
+  "category": "marketing",
+  "tagline": "Turns footage, links or briefs into editable motion graphics videos",
+  "description": "Turns your footage, product links, or briefs into editable MP4 videos with motion graphics, charts, and captions.",
+  "integrations": [],
+  "add": {
+    "kind": "share-link",
+    "url": "https://x.ai/bot/yP5Koc4jJ5vYiRPxxIu59",
+    "hint": null
+  },
+  "instructions": null,
+  "source": "https://x.ai/bot/yP5Koc4jJ5vYiRPxxIu59",
+  "homepage": "https://x.ai/bot/yP5Koc4jJ5vYiRPxxIu59",
+  "license": null,
+  "author": "Rames_Jusso",
+  "tags": [
+    "video",
+    "motion-graphics",
+    "captions"
+  ],
+  "verified": false,
+  "added": "2026-11-30",
+  "notes": "Native Grok Bot share. Third-party bot; not from xAI."
+}
