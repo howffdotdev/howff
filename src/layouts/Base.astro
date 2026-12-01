@@ -5,17 +5,22 @@ import Footer from '../components/Footer.astro';
 
 const {
   title = 'Howff',
-  description = 'An open shelf of Grok Bots. Read the instructions before you add one.',
+  description = 'AI news, practical agent use cases, and an open shelf of Grok Bots.',
   path = '/',
-  // Bot pages pass their own card; everything else shares the site one.
+  // Bot pages pass their own card; stories pass one too. Everything else shares the site card.
   ogImage = '/og/default.png',
-  ogImageAlt = 'Howff. An open shelf of Grok Bots.',
+  ogImageAlt = 'Howff. AI news, agent use cases, and Grok Bots you can read before you run.',
+  ogType = 'website',
+  published = '',
+  // 'page' when the page already renders a newsletter with id="subscribe".
+  newsletter = 'footer',
 } = Astro.props;
 
 const canonical = new URL(path, Astro.site).toString();
-const fullTitle = title === 'Howff' ? 'Howff · a haunt for Grok Bots' : `${title} · Howff`;
+const fullTitle = title === 'Howff' ? 'Howff · AI news, agent use cases, and Grok Bots' : `${title} · Howff`;
 // Absolute: X and Facebook both reject a relative og:image.
 const ogUrl = new URL(ogImage, Astro.site).toString();
+const rssUrl = new URL('/rss.xml', Astro.site).toString();
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -30,7 +35,8 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {published && <meta property="article:published_time" content={published} />}
     <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="Howff" />
     <meta property="og:image" content={ogUrl} />
@@ -43,6 +49,7 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
+    <link rel="alternate" type="application/rss+xml" title="Howff" href={rssUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -78,7 +85,7 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <slot />
-    <Footer />
+    <Footer newsletter={newsletter !== 'page'} />
     <script src="../scripts/theme.js"></script>
   </body>
 </html>

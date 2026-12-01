@@ -1,0 +1,47 @@
+---
+import { buttondownAction, buttondownUsername } from '../config';
+
+const { anchor = false, compact = false } = Astro.props;
+const fieldId = compact ? 'subscribe-email-footer' : 'subscribe-email';
+---
+<section
+  class:list={['newsletter', { compact }]}
+  id={anchor ? 'subscribe' : undefined}
+  aria-labelledby={anchor ? 'subscribe-title' : undefined}
+>
+  <div class="newsletter-copy">
+    <p class="kicker" id={anchor ? 'subscribe-title' : undefined}>Newsletter</p>
+    {compact ? (
+      <p>Occasional notes on agents, and the Grok Bots worth copying.</p>
+    ) : (
+      <>
+        <h2>When there is something worth sending.</h2>
+        <p>New stories on agents, and the bots worth copying. Occasional, and easy to leave.</p>
+      </>
+    )}
+  </div>
+  {buttondownAction ? (
+    <form action={buttondownAction} method="post">
+      <label class="sr-only" for={fieldId}>Email address</label>
+      <input
+        id={fieldId}
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@example.com"
+      />
+      <button type="submit">Subscribe</button>
+      <p class="newsletter-note">
+        The list is hosted on
+        <a href={`https://buttondown.com/${buttondownUsername}`}>Buttondown</a>.
+      </p>
+    </form>
+  ) : (
+    <p class="newsletter-fallback">
+      Email signup is not connected yet. New stories still go out on the
+      <a href="/rss.xml">RSS feed</a>.
+    </p>
+  )}
+</section>

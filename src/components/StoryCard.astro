@@ -1,0 +1,21 @@
+---
+import { categorySlug, formatPostDate } from '../lib/posts.js';
+
+const { post, lead = false, titleTag = 'h3' } = Astro.props;
+const slug = categorySlug(post.data.category);
+const iso = post.data.pubDate.toISOString().slice(0, 10);
+const href = `/posts/${post.id}`;
+---
+<article class:list={['story', { 'story-lead': lead }]} data-category={slug}>
+  <p class="story-meta">
+    {lead && <span class="story-flag">Lead</span>}
+    <a class="story-cat" href={`?category=${slug}`}>{post.data.category}</a>
+    <time datetime={iso}>{formatPostDate(post.data.pubDate)}</time>
+  </p>
+  {titleTag === 'h2' ? (
+    <h2 class="story-title"><a href={href}>{post.data.title}</a></h2>
+  ) : (
+    <h3 class="story-title"><a href={href}>{post.data.title}</a></h3>
+  )}
+  <p class="story-dek">{post.data.description}</p>
+</article>

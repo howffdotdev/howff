@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "An open shelf of Grok Bots. Read the instructions before you add one.",
+  "description": "AI news, agent use cases, and an open shelf of Grok Bots.",
   "homepage": "https://howff.dev",
   "repository": {
     "type": "git",

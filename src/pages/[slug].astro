@@ -42,7 +42,7 @@ const tips = tipsFor(entry.slug);
   <main id="main" class="wrap entry">
     <div>
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a> · <a href={`/c/${entry.category}`}>{CATEGORY_LABEL[entry.category]}</a>
+        <a href="/">Home</a> · <a href="/templates">Templates</a> · <a href={`/c/${entry.category}`}>{CATEGORY_LABEL[entry.category]}</a>
       </nav>
       <div class="entry-head">
         <span class="botmark botmark-lg" set:html={mark} />

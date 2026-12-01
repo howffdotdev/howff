@@ -1,7 +1,8 @@
-// Homepage instant search. The index (/search.json) is fetched on first focus
+// Shelf search. The index (/search.json) is fetched on first focus
 // or keypress, so the page itself ships no bot data. Plain JS, no framework.
 
-// Old shared links put filters on the homepage. The full shelf lives at /all.
+// Old shared links put filters on the homepage (?q, ?cat, ?int, ?tag, ?sort).
+// The full shelf lives at /all. The editorial homepage carries the same redirect.
 if (/[?&](q|cat|int|tag|sort)=/.test(location.search)) {
   location.replace(`/all${location.search}`);
 }

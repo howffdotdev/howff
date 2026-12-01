@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import StoryFeed from '../../components/StoryFeed.astro';
+import { loadPublishedPosts } from '../../lib/stories.js';
+
+const posts = await loadPublishedPosts();
+const description = 'AI news, agent use cases, and Grok Bot picks from Howff.';
+---
+<Base title="Stories" description={description} path="/posts" newsletter="page">
+  <main id="main" class="page">
+    <div class="wrap stories-index">
+      <p class="kicker">Stories</p>
+      <h1>From the haunt.</h1>
+      <p class="lede">AI news, practical agent use cases, and Grok Bot picks. The shelf is at <a href="/templates">templates</a>.</p>
+      <StoryFeed posts={posts} titleTag="h2" />
+      <Newsletter anchor />
+    </div>
+  </main>
+</Base>

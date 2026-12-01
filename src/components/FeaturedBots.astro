@@ -1,0 +1,30 @@
+---
+import BotCard from './BotCard.astro';
+import { loadEntries } from '../lib/entries.js';
+import { loadPopularity, signalLine } from '../lib/signals.js';
+
+const entries = loadEntries();
+const bySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+const picks = loadPopularity()
+  .bots.filter((bot) => bySlug.has(bot.slug) && bot.score > 0)
+  .slice(0, 4);
+---
+<section class="featured-bots" aria-labelledby="featured-bots-h">
+  <div class="section-head">
+    <h2 id="featured-bots-h">Featured Grok Bots</h2>
+    <a class="section-more" href="/templates">
+      All {entries.length.toLocaleString('en-GB')} templates
+    </a>
+  </div>
+  <p class="section-sub featured-bots-note">Top of the public ranking. Sharing on X, not an install count.</p>
+  {picks.length > 0 && (
+    <div class="bot-strip">
+      {picks.map(({ slug, signals, featured }) => (
+        <BotCard
+          entry={bySlug.get(slug)}
+          note={featured ? `xAI pick · ${signalLine(signals)}` : signalLine(signals)}
+        />
+      ))}
+    </div>
+  )}
+</section>

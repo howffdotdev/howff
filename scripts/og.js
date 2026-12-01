@@ -13,6 +13,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { loadEntries, CATEGORY_LABEL } from '../src/lib/entries.js';
 import { botMark } from '../src/lib/botmark.js';
+import { loadPostFiles } from '../src/lib/posts.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fontDir = join(root, 'scripts', 'og-fonts');
@@ -214,9 +215,8 @@ function siteCard(total, entries) {
               // Flex children, so the gaps are set here: a trailing space inside
               // a span is collapsed away and the words would run together.
               children: [
-                { type: 'span', props: { style: { marginRight: 18 }, children: 'Grok Bots you can' } },
-                { type: 'span', props: { style: { marginRight: 18, color: COPPER_400 }, children: 'read' } },
-                { type: 'span', props: { children: 'before you run.' } },
+                { type: 'span', props: { style: { marginRight: 18 }, children: 'AI news, use cases,' } },
+                { type: 'span', props: { style: { color: COPPER_400 }, children: 'bots worth copying.' } },
               ],
             },
           },
@@ -225,9 +225,9 @@ function siteCard(total, entries) {
             props: {
               style: { display: 'flex', alignItems: 'center', gap: 18, marginTop: 34, paddingTop: 26, borderTop: `1px solid ${RULE}` },
               children: [
-                { type: 'div', props: { style: mono(22, COPPER_400, 500), children: `${total} bots` }, },
+                { type: 'div', props: { style: mono(22, COPPER_400, 500), children: `${total} templates` }, },
                 { type: 'div', props: { style: mono(22, FG_FAINT), children: '·' } },
-                { type: 'div', props: { style: mono(22, FG_MUTED), children: 'every one shows its full instructions' } },
+                { type: 'div', props: { style: mono(22, FG_MUTED), children: 'instructions in the open' } },
                 { type: 'div', props: { style: { ...mono(22, FG_MUTED), marginLeft: 'auto' }, children: 'howff.dev' } },
               ],
             },
@@ -364,13 +364,97 @@ function botCard(entry) {
   ]);
 }
 
+function postCard(post) {
+  const title = post.data?.title ?? post.slug;
+  const description = post.data?.description ?? '';
+  const category = post.data?.category ?? 'Story';
+  const label = {
+    type: 'div',
+    props: {
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        paddingTop: 7,
+        paddingBottom: 7,
+        paddingLeft: 18,
+        paddingRight: 18,
+        border: `1px solid ${ACCENT}`,
+        borderRadius: 999,
+        ...mono(19, COPPER_400, 500),
+      },
+      children: category,
+    },
+  };
+
+  return frame([
+    {
+      type: 'div',
+      props: {
+        style: { display: 'flex', alignItems: 'center', gap: 18 },
+        children: [
+          logo(0.42),
+          { type: 'div', props: { style: { fontFamily: 'Fraunces', fontSize: 25, color: FG, letterSpacing: 5 }, children: 'HOWFF' } },
+          { type: 'div', props: { style: { display: 'flex', marginLeft: 'auto' }, children: [label] } },
+        ],
+      },
+    },
+    {
+      type: 'div',
+      props: {
+        style: { display: 'flex', flexDirection: 'column', marginTop: 'auto' },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                fontFamily: 'Fraunces',
+                fontSize: title.length > 62 ? 46 : 56,
+                color: FG,
+                lineHeight: 1.16,
+                letterSpacing: -1,
+              },
+              children: clamp(title, 96),
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: { fontFamily: 'Fraunces', fontSize: 28, color: FG_MUTED, lineHeight: 1.35, marginTop: 22 },
+              children: clamp(description, 150),
+            },
+          },
+        ],
+      },
+    },
+    {
+      type: 'div',
+      props: {
+        style: {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 18,
+          marginTop: 34,
+          paddingTop: 26,
+          borderTop: `1px solid ${RULE}`,
+        },
+        children: [
+          { type: 'div', props: { style: mono(22, COPPER_400, 500), children: post.data?.pubDate ?? '' } },
+          { type: 'div', props: { style: { ...mono(22, FG_MUTED), marginLeft: 'auto' }, children: 'howff.dev' } },
+        ],
+      },
+    },
+  ]);
+}
+
 async function png(tree) {
   const svg = await satori(tree, { width: W, height: H, fonts });
   return new Resvg(svg, { fitTo: { mode: 'width', value: W } }).render().asPng();
 }
 
 const entries = loadEntries();
+const posts = loadPostFiles().filter((post) => post.data);
 mkdirSync(outDir, { recursive: true });
+mkdirSync(join(outDir, 'posts'), { recursive: true });
 
 // PNG throughout: resvg emits PNG, and a .jpg holding PNG bytes is a card that
 // some scrapers reject outright.
@@ -380,4 +464,8 @@ for (const entry of entries) {
   writeFileSync(join(outDir, `${entry.slug}.png`), await png(botCard(entry)));
 }
 
-console.log(`og · 1 site card · ${entries.length} bot cards`);
+for (const post of posts) {
+  writeFileSync(join(outDir, 'posts', `${post.slug}.png`), await png(postCard(post)));
+}
+
+console.log(`og · 1 site card · ${entries.length} bot cards · ${posts.length} story cards`);

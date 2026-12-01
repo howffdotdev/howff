@@ -3,12 +3,19 @@ import ThemeToggle from './ThemeToggle.astro';
 
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
-  ['/all', 'All bots', false],
-  ['/about', 'About', true],
+  { href: '/posts', label: 'Stories' },
+  { href: '/templates', label: 'Templates' },
+  { href: '/rss.xml', label: 'RSS', className: 'nav-rss' },
+  { href: '#subscribe', label: 'Subscribe' },
+  { href: '/about', label: 'About', more: true },
 ];
 
 function current(href) {
-  if (href === '/all') return here === '/all' || here.startsWith('/c/');
+  if (href === '/posts') return here === '/posts' || here.startsWith('/posts/');
+  if (href === '/templates') {
+    return here === '/templates' || here === '/all' || here === '/stats' || here.startsWith('/c/');
+  }
+  if (href.startsWith('#')) return false;
   return here === href || here.startsWith(`${href}/`);
 }
 ---
@@ -26,14 +33,14 @@ function current(href) {
     </a>
     <div class="header-right">
       <nav class="nav" aria-label="Primary">
-        {links.map(([href, label, secondary]) => (
+        {links.map(({ href, label, more, className }) => (
           <a
             href={href}
-            class:list={[{ 'nav-more': secondary }]}
+            class:list={[className, { 'nav-more': more }]}
             aria-current={current(href) ? 'page' : undefined}
           >{label}</a>
         ))}
-        <a class="btn" href="/submit" aria-current={current('/submit') ? 'page' : undefined}>Add one</a>
+        <a class="btn nav-more" href="/submit" aria-current={current('/submit') ? 'page' : undefined}>Add one</a>
       </nav>
       <ThemeToggle />
     </div>
