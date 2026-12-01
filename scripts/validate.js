@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIES, INTEGRATIONS, ADD_KINDS, RESERVED_SLUGS } from '../src/lib/taxonomy.js';
+import { loadPostFiles, POST_CATEGORIES } from '../src/lib/posts.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'data', 'entries');
@@ -187,9 +188,47 @@ for (const md of [...markdown].sort()) {
   }
 }
 
+const POST_CATEGORY_SET = new Set(POST_CATEGORIES);
+const posts = loadPostFiles();
+if (posts.length === 0) fail('src/content/posts', 'no posts');
+const postSlugs = new Set();
+
+for (const post of posts) {
+  if (!SLUG_RE.test(post.slug)) fail(post.file, 'filename must be lowercase kebab-case');
+  if (postSlugs.has(post.slug)) fail(post.file, 'duplicate post slug');
+  postSlugs.add(post.slug);
+  if (!post.data) {
+    fail(post.file, 'missing frontmatter');
+    continue;
+  }
+  const data = post.data;
+  if (typeof data.title !== 'string' || !data.title.trim()) fail(post.file, 'title must be a non-empty string');
+  if (typeof data.description !== 'string' || !data.description.trim()) {
+    fail(post.file, 'description must be a non-empty string');
+  }
+  if (typeof data.pubDate !== 'string' || !DATE_RE.test(data.pubDate)) {
+    fail(post.file, 'pubDate must be YYYY-MM-DD');
+  }
+  if (!POST_CATEGORY_SET.has(data.category)) {
+    fail(post.file, `category must be one of: ${POST_CATEGORIES.join(' | ')}`);
+  }
+  if (typeof data.featured !== 'boolean') fail(post.file, 'featured must be a boolean');
+  if (typeof data.author !== 'string' || !data.author.trim()) fail(post.file, 'author must be a non-empty string');
+  if (!Array.isArray(data.relatedBots) || data.relatedBots.some((slug) => typeof slug !== 'string')) {
+    fail(post.file, 'relatedBots must be a list of slugs');
+  } else {
+    for (const slug of data.relatedBots) {
+      if (!slugs.has(slug)) fail(post.file, `relatedBots: unknown bot ${slug}`);
+    }
+  }
+  if (/^#\s/.test(post.body.trim())) {
+    fail(post.file, 'post starts with an h1; the page already renders the title');
+  }
+}
+
 if (errors) {
   console.error(`\n${errors} error(s).`);
   process.exit(1);
 }
 
-console.log(`ok · ${files.length} bots · ${claimedMarkdown.size} with instructions`);
+console.log(`ok · ${files.length} bots · ${claimedMarkdown.size} with instructions · ${posts.length} posts`);

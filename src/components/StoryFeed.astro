@@ -1,0 +1,25 @@
+---
+import StoryCard from './StoryCard.astro';
+import { POST_CATEGORIES, categorySlug } from '../lib/posts.js';
+
+const { posts, titleTag = 'h3' } = Astro.props;
+const featured = posts.find((post) => post.data.featured) ?? null;
+const lead = featured ?? posts[0] ?? null;
+const rest = lead ? posts.filter((post) => post.id !== lead.id) : posts;
+---
+<div data-stories>
+  <div class="story-filters" role="toolbar" aria-label="Filter stories by category">
+    <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
+    {POST_CATEGORIES.map((category) => (
+      <button type="button" class="pill" data-filter={categorySlug(category)} aria-pressed="false">
+        {category}
+      </button>
+    ))}
+  </div>
+  <div class="story-list">
+    {lead && <StoryCard post={lead} lead titleTag={titleTag} />}
+    {rest.map((post) => <StoryCard post={post} titleTag={titleTag} />)}
+  </div>
+  <p class="story-empty" data-empty hidden>No stories in this category yet.</p>
+</div>
+<script src="../scripts/stories.js"></script>

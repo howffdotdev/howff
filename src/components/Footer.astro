@@ -1,11 +1,26 @@
+---
+import Newsletter from './Newsletter.astro';
+
+const { newsletter = false } = Astro.props;
+---
 <footer class="site-footer">
+  {newsletter && (
+    <div class="wrap footer-news">
+      <Newsletter anchor compact />
+    </div>
+  )}
   <div class="wrap footer-inner">
     <span>
       Made with <span class="footer-heart" role="img" aria-label="love">♥</span> by
       <a href="https://nikola.fyi">nikola.fyi</a>
     </span>
-    <span>
-      <a href="/contribute">Contribute</a>
+    <span class="footer-links">
+      <a href="/posts">Stories</a>
+      · <a href="/templates">Templates</a>
+      · <a href="/rss.xml">RSS</a>
+      · <a href="/about">About</a>
+      · <a href="/submit">Add a bot</a>
+      · <a href="/contribute">Contribute</a>
       · <a href="https://github.com/howffdotdev/howff">GitHub</a>
     </span>
   </div>
