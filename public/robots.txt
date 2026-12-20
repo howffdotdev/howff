@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://howff.dev/sitemap-index.xml
+
+# LLM-friendly overview of the site, stories, and shelf.
+# https://howff.dev/llms.txt

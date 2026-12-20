@@ -86,4 +86,5 @@ export const RESERVED_SLUGS = [
   'templates',
   'posts',
   'rss',
+  'llms',
 ];
