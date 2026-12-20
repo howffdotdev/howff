@@ -21,6 +21,7 @@ const fullTitle = title === 'Howff' ? 'Howff · AI news, agent use cases, and Gr
 // Absolute: X and Facebook both reject a relative og:image.
 const ogUrl = new URL(ogImage, Astro.site).toString();
 const rssUrl = new URL('/rss.xml', Astro.site).toString();
+const llmsUrl = new URL('/llms.txt', Astro.site).toString();
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -50,6 +51,7 @@ const rssUrl = new URL('/rss.xml', Astro.site).toString();
     <meta name="twitter:image" content={ogUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="alternate" type="application/rss+xml" title="Howff" href={rssUrl} />
+    <link rel="describedby" href={llmsUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
